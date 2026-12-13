@@ -1,24 +1,25 @@
 # Bare for dev-klyngen (alv-dev): prøvekjøring før den ekte runden.
 # Lister erstattes i sin helhet av plattformen, så hele env-listen står her. Bare APNER og FRIST er annerledes enn i app.yaml.
 # Svar som leveres på dev havner i den ekte Airtable-tabellen og må slettes etter prøven.
-components:
-  web:
-    config:
-      # På dev står /admin uten plattformens gruppesperre, fordi gruppemedlemskapet ikke slo inn (26.11.2026).
-      # Appen slipper uansett bare adressene i ADMIN_EPOST inn på /admin. I app.yaml (prod) står sperren fortsatt.
-      expose:
-        - { port: 8080, type: http, path: / }
-      env:
-        - { name: APNER, value: "2026-11-23T00:00:00+01:00" }
-        - { name: FRIST, value: "2026-11-26T12:00:00+01:00" } # satt tilbake i tid for å prøve overføringen til Airtable
-        - { name: ADMIN_EPOST, value: "marcus@alv.no" }
-        - { name: AIRTABLE_BASE_ID, value: "appvRwebWS9hIJXeU" }
-        - { name: AIRTABLE_TABELL, value: "tblR9nczrCc7KAHyF" }
-        - { name: AIRTABLE_TOKEN, from: hemmeligheter, key: airtable-token }
-        - { name: SLACK_BOT_TOKEN, from: hemmeligheter, key: slack-token }
-        - { name: DB_HOST, from: db, key: host }
-        - { name: DB_PORT, from: db, key: port }
-        - { name: DB_USER, from: db, key: user }
-        - { name: DB_PASSWORD, from: db, key: password }
-        - { name: DB_NAME, from: db, key: database }
-        - { name: DB_SSL, value: "true" }
+spec:
+  components:
+    web:
+      config:
+        # På dev står /admin uten plattformens gruppesperre, fordi gruppemedlemskapet ikke slo inn (26.11.2026).
+        # Appen slipper uansett bare adressene i ADMIN_EPOST inn på /admin. I app.yaml (prod) står sperren fortsatt.
+        expose:
+          - { port: 8080, type: http, path: / }
+        env:
+          - { name: APNER, value: "2026-11-23T00:00:00+01:00" }
+          - { name: FRIST, value: "2026-11-26T12:00:00+01:00" } # satt tilbake i tid for å prøve overføringen til Airtable
+          - { name: ADMIN_EPOST, value: "marcus@alv.no" }
+          - { name: AIRTABLE_BASE_ID, value: "appvRwebWS9hIJXeU" }
+          - { name: AIRTABLE_TABELL, value: "tblR9nczrCc7KAHyF" }
+          - { name: AIRTABLE_TOKEN, from: hemmeligheter, key: airtable-token }
+          - { name: SLACK_BOT_TOKEN, from: hemmeligheter, key: slack-token }
+          - { name: DB_HOST, from: db, key: host }
+          - { name: DB_PORT, from: db, key: port }
+          - { name: DB_USER, from: db, key: user }
+          - { name: DB_PASSWORD, from: db, key: password }
+          - { name: DB_NAME, from: db, key: database }
+          - { name: DB_SSL, value: "true" }

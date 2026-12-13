@@ -37,7 +37,7 @@ jobs:
       - name: Oppdater image.tag
         env: { VERSJON: '${{ steps.v.outputs.versjon }}' }
         run: |
-          yq -i '.components.web.image.tag = strenv(VERSJON)' .halvnais/app.yaml
+          yq -i '.spec.components.web.image.tag = strenv(VERSJON)' .halvnais/app.yaml
           if ! git diff --quiet; then
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
